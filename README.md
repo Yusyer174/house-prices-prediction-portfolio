@@ -69,6 +69,12 @@ Recorded [CI results](https://github.com/Yusyer174/house-prices-prediction-portf
 
 Random Forest ranks first by the predefined pooled MAE criterion (10.37% lower than the linear candidate), and has the lowest MAE among the three candidates in each of the five folds. This is a development-CV result, not independent final-test evidence or a claim of real-world prediction accuracy. The historical random and geographic baseline metrics remain separate.
 
+## Random Forest diagnostics
+
+Run `python diagnose_forest.py` to analyze development-only out-of-fold errors by actual-value band and fold, and raw-feature permutation importance. The selected configuration is unchanged; see [diagnostic protocol](docs/FOREST_DIAGNOSTICS.md). These exploratory measures do not establish causality or fairness.
+
+Recorded [CI results](https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46149145194) (2026-11-28, source `c8edec5`): all 22 tests passed; pooled development MAE 47,578.25 USD, mean signed error -1,392.42 USD; zero reserved rows scored. The lowest price band is overpredicted by 30,717.38 USD on average, while the highest band is underpredicted by 106,222.72 USD. Permuting median income increases MAE by 47,378.79 USD on average, the largest observed increase. These are development diagnostics, not causal, fairness or independent final-test evidence. See [recorded diagnostics](docs/FOREST_DIAGNOSTICS.md).
+
 ## Explore the data
 
 ![Scatter plot of median income against median California housing value in US dollars](house_income_vs_value.png.png)
@@ -80,6 +86,7 @@ The plot shows a relationship in the input data. The holdout metrics above measu
 - `train.py` — reproducible random-split training and evaluation
 - `evaluate_geographic.py` — exploratory geographic holdout and dummy comparison
 - `compare_models.py` — fixed-candidate grouped CV on development cells
+- `diagnose_forest.py` — development-only forest error and permutation analysis
 - `notebook.ipynb` — interactive exploration and baseline evaluation
 - `housing.csv` — local historical dataset
 - `requirements.txt` — Python dependencies
@@ -91,7 +98,7 @@ The original notebook loaded the California housing CSV from the [Hands-On Machi
 
 This is an educational historical-data experiment, not a current property valuation service. See the [model card](MODEL_CARD.md) for the dataset provenance, intended use, evaluation protocol, fairness considerations and limitations.
 
-The training script checks required input columns and rejects missing, nonnumeric, or non-finite target values with a clear error before fitting. A custom CSV needs at least six rows for the fixed 20% holdout to contain two test observations and define R². This minimum is not a recommendation for statistically meaningful evaluation. Future improvements include buffered geographic validation, predefined nonlinear comparisons and error analysis across regions.
+The training script checks required input columns and rejects missing, nonnumeric, or non-finite target values with a clear error before fitting. A custom CSV needs at least six rows for the fixed 20% holdout to contain two test observations and define R². This minimum is not a recommendation for statistically meaningful evaluation. Future improvements include buffered geographic validation and independent evaluation of a frozen model.
 
 ## Contributing
 

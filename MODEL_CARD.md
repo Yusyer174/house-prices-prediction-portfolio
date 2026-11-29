@@ -84,9 +84,15 @@ Recorded [CI results](https://github.com/Yusyer174/house-prices-prediction-portf
 
 Random Forest ranks first by the predefined pooled MAE criterion (10.37% lower than the linear candidate), and has the lowest MAE among the three candidates in each of the five folds. This is a development-CV result, not independent final-test evidence or a claim of real-world prediction accuracy. The historical random and geographic baseline metrics remain separate.
 
+## Exploratory Random Forest diagnostics
+
+The [diagnostic protocol](docs/FOREST_DIAGNOSTICS.md) analyzes the selected candidate on the same development folds without tuning or scoring the reserved cells. Price-band residuals and permutation importance are descriptive, not causal or fairness evidence.
+
+Recorded [CI results](https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46149145194) (2026-11-28, source `c8edec5`): all 22 tests passed; pooled development MAE 47,578.25 USD, mean signed error -1,392.42 USD; zero reserved rows scored. The lowest price band is overpredicted by 30,717.38 USD on average, while the highest band is underpredicted by 106,222.72 USD. Permuting median income increases MAE by 47,378.79 USD on average, the largest observed increase. These are development diagnostics, not causal, fairness or independent final-test evidence. See [recorded diagnostics](docs/FOREST_DIAGNOSTICS.md).
+
 ## Next experiments (not yet claimed)
 
 - Buffered geographic validation and additional predefined group splits.
 - Multiple random seeds or cross-validation, without tuning on a reserved final test set.
-- Error analysis by region and price segment.
+- Buffered spatial evaluation and externally specified error analysis.
 - Independently reserved evaluation data for a frozen selected model.
